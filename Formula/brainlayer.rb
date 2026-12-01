@@ -24,6 +24,7 @@ class Brainlayer < Formula
            "--only-binary=pydantic-core,rpds-py", "brainlayer==#{version}"
     bin.install_symlink venv/"bin/brainlayer"
     bin.install_symlink venv/"bin/brainlayer-mcp-stdio-bridge"
+    bin.install_symlink venv/"bin/brainlayer-scrub"
   end
 
   # Sweep AFTER relocation, not during `install`.
@@ -77,5 +78,6 @@ class Brainlayer < Formula
   test do
     assert_match "Usage:", shell_output("#{bin}/brainlayer --help")
     assert_path_exists bin/"brainlayer-mcp-stdio-bridge"
+    assert_path_exists bin/"brainlayer-scrub"
   end
 end
