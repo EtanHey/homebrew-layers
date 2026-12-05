@@ -4,8 +4,8 @@
 class Voicelayer < Formula
   desc "Voice I/O layer and MCP tools for AI coding assistants"
   homepage "https://github.com/EtanHey/voicelayer"
-  url "https://registry.npmjs.org/voicelayer-mcp/-/voicelayer-mcp-2.4.10.tgz"
-  sha256 "ea27751bbf9841d4421a7259c99f8e7d782fa72284fcda9e0ef68a1bd382cf7f"
+  url "https://registry.npmjs.org/voicelayer-mcp/-/voicelayer-mcp-2.4.12.tgz"
+  sha256 "a76e8f15aeed25782261a5d132a0328ce155e5ef7d6b7b3ba89cdbef734e1bbe"
   license "Apache-2.0"
 
   depends_on "bun"
