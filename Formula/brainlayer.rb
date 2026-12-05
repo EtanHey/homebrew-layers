@@ -4,8 +4,8 @@
 class Brainlayer < Formula
   desc "Persistent memory layer and MCP tools for AI agents"
   homepage "https://github.com/EtanHey/brainlayer"
-  url "https://files.pythonhosted.org/packages/f3/96/7afd5fab66321f459a7cfa01dc918bca448c09dc45d39d4be763ec202e61/brainlayer-1.6.23.tar.gz"
-  sha256 "fe745dbdd543a3dba8aa1669aba73f191e9e6f272b224258ebc1a656be7b0c86"
+  url "https://files.pythonhosted.org/packages/ce/d2/07ea81d088d37bd6b8411c2aa1fafe3a498be5ee012525a08026f3a8c174/brainlayer-1.6.24.tar.gz"
+  sha256 "968aa45a1106cfd9e0dfe7f749184eb748579a218b5a48bf67c3fc3ce30a9a93"
   license "Apache-2.0"
 
   depends_on "rust" => :build
