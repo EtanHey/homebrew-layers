@@ -2,3 +2,5 @@
 .claude/worktrees/
 .cmux/worktrees/
 docs.local/
+__pycache__/
+*.pyc
