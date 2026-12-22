@@ -12,6 +12,9 @@ class Brainlayer < Formula
   depends_on "python@3.13"
   depends_on "zstd"
 
+  # APSW’s libsqlite3_tool.dylib has no header space for an absolute opt path.
+  preserve_rpath
+
   def install
     venv = libexec/"venv"
     python = Formula["python@3.13"].opt_bin/"python3.13"

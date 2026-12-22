@@ -1,0 +1,55 @@
+name: BrainLayer dylib relocation
+on:
+  pull_request:
+    paths:
+      - Formula/brainlayer.rb
+      - .github/workflows/brainlayer-dylib.yml
+permissions:
+  contents: read
+concurrency:
+  group: brainlayer-dylib-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        formula: [base, candidate]
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.formula == 'base' && github.event.pull_request.base.sha || github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check brew exit and installed native libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only expect the old failure on the PR introducing preserve_rpath.
+          if [[ "${{ matrix.formula }}" == base ]] && grep -Eq '^ +preserve_rpath$' Formula/brainlayer.rb; then
+            echo "Base already preserves @rpath. Skipping negative control."
+            exit 0
+          fi
+          brew tap etanhey/layers https://github.com/EtanHey/homebrew-layers.git
+          cp Formula/brainlayer.rb "$(brew --repo etanhey/layers)/Formula/brainlayer.rb"
+          status=0
+          brew install --build-from-source etanhey/layers/brainlayer 2>&1 | tee install.log || status=$?
+          echo "brew install exit $status"
+          if [[ "${{ matrix.formula }}" == base ]]; then
+            test "$status" -eq 1
+            grep -E 'Failed changing dylib ID of .*apsw/sqlite_extra_binaries/libsqlite3_tool\.dylib' install.log
+            grep -F 'Updated load commands do not fit in the header' install.log
+            exit 0
+          fi
+          test "$status" -eq 0
+          keg="$(brew --prefix etanhey/layers/brainlayer)"
+          python="$keg/libexec/venv/bin/python"
+          "$python" -I -c 'import apsw; print(apsw.apswversion())'
+          verifier="$("$python" -I -c 'from importlib.metadata import distribution; print(distribution("brainlayer").locate_file("brainlayer/launchd/release-verify-signatures.sh"))')"
+          bash "$verifier" "$keg" | tee signatures.txt
+          grep -Fx 'invalid: 0' signatures.txt
+          grep -Fx 'load-failed: 0' signatures.txt
