@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "voicebar" do
-  version "2.4.20"
-  sha256 "962292f3445f7de63f35aabeaab4d57642ddcd858354efca883d89fa13069fd1"
+  version "2.4.21"
+  sha256 "8e7df2f2172e7792e9e00d49487250ae4b347704d46aa726ebf1ef578bde03cf"
 
   url "https://github.com/EtanHey/voicelayer/releases/download/v#{version}/VoiceBar.zip"
   name "VoiceBar"
