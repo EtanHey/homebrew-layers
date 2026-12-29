@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "brainbar" do
-  version "1.6.47"
-  sha256 "14d6c90c2ebbe1b89a8144f8131ed39194f73d7bdc2b746cab2b37cc88d7c80a"
+  version "1.6.48"
+  sha256 "88a010d312f6e0a5ea63bd75630350ef00cdc6bb6ed407a8a5b7da06fd14a8f8"
 
   url "https://github.com/EtanHey/brainlayer/releases/download/v#{version.csv.first}/BrainBar.zip"
   name "BrainBar"
